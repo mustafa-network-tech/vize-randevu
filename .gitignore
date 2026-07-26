@@ -1,5 +1,5 @@
 # dependencies
-/node_modules
+**/node_modules/
 /.pnp
 .pnp.js
 .yarn/install-state.gz
@@ -19,6 +19,8 @@
 *.pem
 
 # debug
+*.log
+build-log.txt
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

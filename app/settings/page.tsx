@@ -172,7 +172,7 @@ export default function SettingsPage() {
             <Toggle checked={toggles.ipWhitelist} onChange={() => toggle('ipWhitelist')} />
           </SettingRow>
           <div>
-            <label className="text-xs font-medium text-slate-600 dark:text-slate-400 block mb-1.5">İzin Verilen IP'ler</label>
+            <label className="text-xs font-medium text-slate-600 dark:text-slate-400 block mb-1.5">İzin Verilen IP&apos;ler</label>
             <textarea
               rows={3}
               defaultValue="192.168.1.0/24&#10;10.0.0.1"

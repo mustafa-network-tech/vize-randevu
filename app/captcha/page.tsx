@@ -104,7 +104,7 @@ export default function CaptchaPage() {
             <p className="text-sm font-semibold text-amber-800 dark:text-amber-300">CAPTCHA olayı kaydedilmedi</p>
             <p className="text-xs text-amber-700 dark:text-amber-400 mt-1">
               Bot motoru henüz CAPTCHA ile karşılaşmadı. VFS portalında CAPTCHA çıktığında bu sayfa otomatik dolacaktır.
-              CAPTCHA log kaydı için bot_logs mesajında "captcha" ifadesi geçmesi gerekir.
+              CAPTCHA log kaydı için bot_logs mesajında &quot;captcha&quot; ifadesi geçmesi gerekir.
             </p>
           </div>
         </div>

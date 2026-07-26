@@ -150,11 +150,12 @@ export default function BotsPage() {
 
   const fetchData = useCallback(async () => {
     const supabase = createClient()
-    const [{ data: botsData }, { data: accData }, { data: engData }] = await Promise.all([
-      supabase.from('bots').select('*, visa_accounts(email, country)').order('created_at', { ascending: false }) as Promise<{ data: Bot[] | null }>,
+    const [botsResult, { data: accData }, { data: engData }] = await Promise.all([
+      supabase.from('bots').select('*, visa_accounts(email, country)').order('created_at', { ascending: false }),
       supabase.from('visa_accounts').select('id, email, country').eq('status', 'active'),
       supabase.from('engine_status').select('status, last_heartbeat').eq('id', 'bot-engine').maybeSingle(),
     ])
+    const botsData = botsResult.data as Bot[] | null
     setBots(botsData ?? [])
     setAccounts(accData ?? [])
     setEngineOnline(engData ? engineIsOnline(engData.last_heartbeat, engData.status) : false)
